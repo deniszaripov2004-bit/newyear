@@ -224,7 +224,6 @@
   }
   .room-3d.flip{ transform:rotateY(180deg) scale(1); }
 
-  /* Зум к телевизору после поворота */
   .room-3d.zoom-tv{ transform:rotateY(180deg) scale(1.55); }
 
   .room-face{
@@ -250,7 +249,6 @@
   }
   @keyframes tvGlow{ from{opacity:.55;} to{opacity:1;} }
 
-  /* --- Оформление стены за спинами (вид 1) --- */
   .front-decor{
     position:absolute; inset:0; z-index:2; pointer-events:none;
   }
@@ -273,7 +271,6 @@
     from{box-shadow:0 0 24px rgba(255,209,102,.45);}
     to{box-shadow:0 0 50px rgba(255,209,102,.85);}
   }
-  /* мишура-полосы по бокам */
   .front-decor .tinsel{
     position:absolute; top:0; bottom:0; width:60px;
     background-image:
@@ -291,7 +288,6 @@
   .front-decor .tinsel.right{ right:3%; }
   @keyframes tinselBlink{ from{filter:blur(1.5px); opacity:.5;} to{filter:blur(0); opacity:1;} }
 
-  /* маленькая ёлка сзади людей */
   .front-decor .mini-tree{
     position:absolute; left:10%; bottom:30%;
     width:130px; height:210px;
@@ -380,7 +376,6 @@
     animation:garlandTwinkle 1.6s ease-in-out infinite alternate;
   }
 
-  /* --- Ёлка --- */
   .xmas-tree{
     position:absolute; right:4%; bottom:28%;
     width:220px; height:360px;
@@ -631,7 +626,7 @@
   }
 
   /* ============================================================
-     ЛЮДИ (кучно)
+     ЛЮДИ
      ============================================================ */
   .people-layer{
     position:absolute; left:0; right:0; bottom:24%; height:62%; z-index:8;
@@ -1272,7 +1267,6 @@
    НАСТРОЙКА
    ============================================================ */
 const PRIZES = {
-  const PRIZES = {
   1:  "👕 Футболка чёрная НОВАЯ и шапочки на бутылку",
   2:  "📅 Большой календарь и шапочки на бутылку",
   3:  "🚗 Крутая БМВ и шапочки на бутылку",
@@ -1542,24 +1536,19 @@ function playCinema(){
 
   room3d.classList.remove('flip', 'zoom-tv');
 
-  // 1) смотрим на компанию
-  // 2) поворот на 180°
   setTimeout(() => {
     room3d.classList.add('flip');
   }, 2600);
 
-  // 3) после поворота — зум к ТВ
   setTimeout(() => {
     room3d.classList.add('zoom-tv');
   }, 5000);
 
-  // 4) заставка на ТВ
   setTimeout(() => {
     document.getElementById('tvText').classList.add('on');
     audio.chord([784, 988, 1175], 0.6, 0.2);
   }, 6500);
 
-  // 5) затемнение и переход к лотерее
   setTimeout(() => {
     cinema.style.transition = 'opacity .8s ease';
     cinema.style.opacity = '0';
@@ -1574,7 +1563,6 @@ function playCinema(){
   }, 8700);
 }
 
-/* Сцена: 11 человек кучно + много еды */
 function buildCinemaScene(){
   const peopleLayer = document.getElementById('peopleLayer');
   const foodFront   = document.getElementById('foodLayerFront');
@@ -1595,7 +1583,6 @@ function buildCinemaScene(){
     '#118ab2','#e76f51','#06d6a0','#ef476f','#8d99ae','#ffd166'
   ];
 
-  // КУЧНО: центр 50%, шаг 5.6% (перекрываются плечами)
   const center = 50;
   const step = 5.6;
   const startLeft = center - (total - 1) * step / 2;
@@ -1614,12 +1601,11 @@ function buildCinemaScene(){
       + (isDrink ? 'drinking ' : '');
 
     const leftPercent = startLeft + i * step;
-    // небольшой вертикальный разброс (лесенка)
     const offsetY = (i % 2 === 0) ? 3 : -5;
 
     person.style.left = `calc(${leftPercent}% - 60px)`;
     person.style.bottom = `${offsetY}px`;
-    person.style.zIndex = 100 + i; // задние чуть выше по z, чтобы перекрытие было естественным
+    person.style.zIndex = 100 + i;
     person.style.setProperty('--sweater', sweaters[i % sweaters.length]);
     person.style.animationDelay = (i * 0.17) + 's';
     person.style.animationDuration = (3.0 + (i % 3) * 0.5) + 's';
@@ -1640,11 +1626,9 @@ function buildCinemaScene(){
     peopleLayer.appendChild(person);
   }
 
-  /* ---------- МНОГО еды и выпивки ---------- */
   function makeFoodSet(){
     const arr = [];
 
-    // Тарелки — первый ряд (ближе к зрителю)
     const platesRow0 = [
       'plate olivier','plate shuba','plate slicing','plate caviar',
       'plate cake','plate mandarin','plate candy',
@@ -1654,7 +1638,6 @@ function buildCinemaScene(){
       arr.push({type: cls, x: 5 + i * 9.4 + (i % 2) * 2, row: 0});
     });
 
-    // Второй ряд тарелок (чуть дальше)
     const platesRow1 = [
       'plate olivier','plate shuba','plate slicing','plate caviar',
       'plate cake','plate mandarin','plate candy'
@@ -1663,7 +1646,6 @@ function buildCinemaScene(){
       arr.push({type: cls, x: 10 + i * 12.6 + (i % 2) * 3, row: 1});
     });
 
-    // Бутылки
     const bottles = [
       'bottle champagne','bottle','bottle champagne','bottle',
       'bottle champagne','bottle','bottle champagne','bottle',
@@ -1673,12 +1655,10 @@ function buildCinemaScene(){
       arr.push({type: cls, x: 7 + i * 9.2 + (i % 2) * 2, row: 1});
     });
 
-    // Бокалы
     for (let i = 0; i < 16; i++){
       arr.push({type:'glass-item', x: 4 + i * 6 + (i % 3), row: 0});
     }
 
-    // Свечи
     [18, 42, 62, 82].forEach(x => {
       arr.push({type:'candle', x, row: 0});
     });
@@ -1842,7 +1822,6 @@ function makeLot(place, isMain){
 function renderRating(){
   const body = document.getElementById('ratingBody');
 
-  // Собираем все разыгранные места, сортируем по месту (1..12)
   const rows = Object.keys(drawn)
     .map(Number)
     .sort((a, b) => a - b);
